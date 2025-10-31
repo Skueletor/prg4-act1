@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Programación 4 · Mini Bloc de notas (Electron)</title>
+    <!-- Estilos de la app -->
+    <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="responsive.css" />
+  </head>
+  <body>
+    <!-- Zona "draggable" para una titlebar limpia/oculta (macOS hiddenInset) -->
+    <div class="titlebar-drag"></div>
+
+    <header>
+      <div class="header-inner">
+        <h1>📝 Mini Bloc de notas • Electron</h1>
+        <!-- Alterna el tema claro/oscuro; se persiste en localStorage -->
+        <button id="themeToggle" class="theme-toggle" title="Alternar tema">Tema</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Toolbar: muestra la ruta del archivo y acciones nativas -->
+      <div class="toolbar">
+        <span id="filePath" class="file-path" title="Ruta actual del archivo">Sin archivo</span>
+        <button id="openBtn" class="btn secondary">Abrir archivo…</button>
+        <button id="saveBtn" class="btn">Guardar como…</button>
+      </div>
+
+      <!-- Editor de texto simple -->
+      <section class="editor">
+        <!-- Nota: el contenido se guarda temporalmente en localStorage para evitar pérdidas -->
+        <textarea id="editor" placeholder="Escribe aquí…"></textarea>
+        <div class="statusbar">
+          <span class="badge" id="lenBadge">0 caracteres</span>
+          <span class="badge" id="linesBadge">0 líneas</span>
+        </div>
+      </section>
+
+      <!--
+        Qué demuestra este ejemplo:
+        - Estructura básica de procesos en Electron (main + renderer + preload)
+        - IPC seguro con contextBridge (openFile/saveFile)
+        - Diálogos nativos de abrir/guardar y acceso a filesystem del lado main
+        - UI minimalista con tema claro/oscuro y estados reactivos
+      -->
+    </main>
+
+    <!-- Lógica del renderer (maneja eventos de UI y llama a window.api) -->
+    <script defer src="renderer.js"></script>
+  </body>
+  </html>

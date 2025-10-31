@@ -1,0 +1,14 @@
+/* Reglas responsivas separadas para tamaños de pantalla */
+
+/* Móvil y pantallas pequeñas */
+@media (max-width: 640px) {
+  .header-inner { padding: 8px 12px 10px; }
+  main { margin: 12px auto; padding: 0 12px 16px; }
+  textarea#editor { height: 38vh; }
+}
+
+/* Pantallas grandes: dar un poco más de aire */
+@media (min-width: 1200px) {
+  main { max-width: 1100px; }
+  textarea#editor { height: 56vh; }
+}
